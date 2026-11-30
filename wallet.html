@@ -1,0 +1,16 @@
+<meta charset="utf-8"><body style="background:#111827;color:#f3f4f6;padding:32px;font:19px system-ui"><h2>30 November 2026 · wallet</h2><p>Verification report rendered from local logs and source/API checks</p><pre style="white-space:pre-wrap;line-height:1.5">Coinbase / Vultisig — provider error regression
+Mock-provider tests, not installed-wallet validation.
+Original code: 4 failures, 33 passes. Fixed code: 37 passes.
+Unknown chain errors 4902 and -32603 already reach add-chain in the original code, due to serializeError normalizing 4902. No change to that path is needed.
+The fix preserves switch/add errors without nested data; error 4001 remains a user rejection.
+
+
+ RUN  v4.1.12 /Users/masha/Developer/shapeshift-nov30
+
+
+ Test Files  2 passed (2)
+      Tests  37 passed (37)
+   Start at  11:56:15
+   Duration  897ms (transform 282ms, setup 63ms, import 1.27s, tests 34ms, environment 0ms)
+
+</pre></body>

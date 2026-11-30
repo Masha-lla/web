@@ -1,0 +1,23 @@
+{
+  "coins": {
+    "fetchhub:afet": {
+      "decimals": 18,
+      "symbol": "FET",
+      "price": 1.1742033385,
+      "timestamp": 1796034393,
+      "confidence": 0.999
+    },
+    "coingecko:cosmos": {
+      "price": 1.1742033385,
+      "symbol": "ATOM",
+      "timestamp": 1796034393,
+      "confidence": 0.999
+    },
+    "coingecko:fetch-ai": {
+      "price": 0.1235534155,
+      "symbol": "FET",
+      "timestamp": 1796034393,
+      "confidence": 0.999
+    }
+  }
+}

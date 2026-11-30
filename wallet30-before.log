@@ -1,0 +1,116 @@
+
+ RUN  v4.1.12 /Users/masha/Developer/shapeshift-nov30
+
+stderr | packages/hdwallet-coinbase/src/coinbase.test.ts
+bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+
+ ❯ |hdwallet| packages/hdwallet-coinbase/src/coinbase.test.ts (14 tests | 2 failed) 10ms
+     × preserves switch failures without nested error data 2ms
+     × preserves add-chain failures without nested error data 0ms
+stderr | packages/hdwallet-vultisig/src/vultisig.test.ts
+bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+
+ ❯ |hdwallet| packages/hdwallet-vultisig/src/vultisig.test.ts (23 tests | 2 failed) 26ms
+     × preserves switch failures without nested error data 2ms
+     × preserves add-chain failures without nested error data 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |hdwallet| packages/hdwallet-coinbase/src/coinbase.test.ts > EVM network switching errors > preserves switch failures without nested error data
+AssertionError: expected TypeError: Cannot read properties of unde… to match object { code: 4200, …(1) }
+
+- Expected
++ Received
+
+- {
+-   "code": 4200,
+-   "message": "Unsupported method",
++ TypeError {
++   "message": "Cannot read properties of undefined (reading 'originalError')",
+  }
+
+ ❯ packages/hdwallet-coinbase/src/coinbase.test.ts:184:47
+    182|     const request = vi.fn().mockRejectedValue({ code: 4200, message: '…
+    183|     const wallet = new CoinbaseHDWallet({ request } as unknown as Cons…
+    184|     await expect(wallet.ethSwitchChain(params)).rejects.toMatchObject(…
+       |                                               ^
+    185|     expect(request).toHaveBeenCalledTimes(1)
+    186|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |hdwallet| packages/hdwallet-coinbase/src/coinbase.test.ts > EVM network switching errors > preserves add-chain failures without nested error data
+AssertionError: expected TypeError: Cannot read properties of unde… to match object { code: 4200, …(1) }
+
+- Expected
++ Received
+
+- {
+-   "code": 4200,
+-   "message": "Cannot add chain",
++ TypeError {
++   "message": "Cannot read properties of undefined (reading 'originalError')",
+  }
+
+ ❯ packages/hdwallet-coinbase/src/coinbase.test.ts:190:47
+    188|     const request = vi.fn().mockRejectedValueOnce({ code: 4902, messag…
+    189|     const wallet = new CoinbaseHDWallet({ request } as unknown as Cons…
+    190|     await expect(wallet.ethSwitchChain(params)).rejects.toMatchObject(…
+       |                                               ^
+    191|   })
+    192|   it('keeps user rejection as error 4001', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |hdwallet| packages/hdwallet-vultisig/src/vultisig.test.ts > EVM network switching errors > preserves switch failures without nested error data
+AssertionError: expected TypeError: Cannot read properties of unde… to match object { code: 4200, …(1) }
+
+- Expected
++ Received
+
+- {
+-   "code": 4200,
+-   "message": "Unsupported method",
++ TypeError {
++   "message": "Cannot read properties of undefined (reading 'originalError')",
+  }
+
+ ❯ packages/hdwallet-vultisig/src/vultisig.test.ts:280:47
+    278|     const request = vi.fn().mockRejectedValue({ code: 4200, message: '…
+    279|     const wallet = new VultisigHDWallet({ evmProvider: { request } } a…
+    280|     await expect(wallet.ethSwitchChain(params)).rejects.toMatchObject(…
+       |                                               ^
+    281|     expect(request).toHaveBeenCalledTimes(1)
+    282|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |hdwallet| packages/hdwallet-vultisig/src/vultisig.test.ts > EVM network switching errors > preserves add-chain failures without nested error data
+AssertionError: expected TypeError: Cannot read properties of unde… to match object { code: 4200, …(1) }
+
+- Expected
++ Received
+
+- {
+-   "code": 4200,
+-   "message": "Cannot add chain",
++ TypeError {
++   "message": "Cannot read properties of undefined (reading 'originalError')",
+  }
+
+ ❯ packages/hdwallet-vultisig/src/vultisig.test.ts:286:47
+    284|     const request = vi.fn().mockRejectedValueOnce({ code: 4902, messag…
+    285|     const wallet = new VultisigHDWallet({ evmProvider: { request } } a…
+    286|     await expect(wallet.ethSwitchChain(params)).rejects.toMatchObject(…
+       |                                               ^
+    287|   })
+    288|   it('keeps user rejection as error 4001', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 33 passed (37)
+   Start at  11:54:26
+   Duration  639ms (transform 194ms, setup 40ms, import 846ms, tests 36ms, environment 0ms)
+

@@ -1,0 +1,5 @@
+Partner code #12477 — source audit, not UI validation
+Current microservices backend:
+Reserved words -> BadRequestException("This partner code is reserved")
+Existing registered code -> ConflictException("Partner code already taken")
+Existing tests assert both distinct cases. No duplicate frontend string found in current shapeshift/web. No code change justified without reproducing the current hosted dashboard.

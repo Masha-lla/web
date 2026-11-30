@@ -1,0 +1,6 @@
+<meta charset="utf-8"><body style="background:#111827;color:#f3f4f6;padding:32px;font:19px system-ui"><h2>30 November 2026 · partner</h2><p>Verification report rendered from local logs and source/API checks</p><pre style="white-space:pre-wrap;line-height:1.5">Partner code #12477 — source audit, not UI validation
+Current microservices backend:
+Reserved words -&gt; BadRequestException(&quot;This partner code is reserved&quot;)
+Existing registered code -&gt; ConflictException(&quot;Partner code already taken&quot;)
+Existing tests assert both distinct cases. No duplicate frontend string found in current shapeshift/web. No code change justified without reproducing the current hosted dashboard.
+</pre></body>

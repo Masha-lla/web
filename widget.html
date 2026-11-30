@@ -1,0 +1,17 @@
+<meta charset="utf-8"><body style="background:#111827;color:#f3f4f6;padding:32px;font:19px system-ui"><h2>30 November 2026 · widget</h2><p>Verification report rendered from local logs and source/API checks</p><pre style="white-space:pre-wrap;line-height:1.5">Published-entry bundle consumer simulation: only optional peers absent; other dependencies external.
+{
+  &quot;errors&quot;: [
+    &quot;Optional peer is absent: @reown/appkit/react&quot;,
+    &quot;Optional peer is absent: @reown/appkit-adapter-solana/react&quot;,
+    &quot;Optional peer is absent: @solana/web3.js&quot;,
+    &quot;Optional peer is absent: @solana/web3.js&quot;,
+    &quot;Optional peer is absent: @reown/appkit/networks&quot;,
+    &quot;Optional peer is absent: @reown/appkit-adapter-bitcoin&quot;,
+    &quot;Optional peer is absent: @reown/appkit-adapter-wagmi&quot;,
+    &quot;Optional peer is absent: @solana/wallet-adapter-phantom&quot;,
+    &quot;Optional peer is absent: @solana/wallet-adapter-solflare&quot;
+  ]
+}
+
+Source audit: current README already lists all peers as required. package.json still marks seven optional. A build without those peers still fails. No optional-loading fix validated.
+</pre></body>

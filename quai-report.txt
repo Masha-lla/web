@@ -1,0 +1,8 @@
+Quai #11416 — same-day published metrics
+2026-11-05: fees $3,477; revenue $26,855
+2026-11-06: fees $8,111; revenue $65,603
+2026-11-14: fees $9,355; revenue $0
+Source: api.llama.fi/summary/fees/quai, dailyFees and dailyRevenue.
+Docs say proceeds may fund both burn and locking rewards; no historical allocation schedule established. No revenue calculation changed.
+Separate verified documentation fix: Ravencoin collection was disabled in PR #8693 on 2026-08-10, but methodology described it as currently active.
+AST check confirms only strings changed; TypeScript syntax transpilation passed.

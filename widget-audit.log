@@ -1,0 +1,14 @@
+Published-entry bundle consumer simulation: only optional peers absent; other dependencies external.
+{
+  "errors": [
+    "Optional peer is absent: @reown/appkit/react",
+    "Optional peer is absent: @reown/appkit-adapter-solana/react",
+    "Optional peer is absent: @solana/web3.js",
+    "Optional peer is absent: @solana/web3.js",
+    "Optional peer is absent: @reown/appkit/networks",
+    "Optional peer is absent: @reown/appkit-adapter-bitcoin",
+    "Optional peer is absent: @reown/appkit-adapter-wagmi",
+    "Optional peer is absent: @solana/wallet-adapter-phantom",
+    "Optional peer is absent: @solana/wallet-adapter-solflare"
+  ]
+}
