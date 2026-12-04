@@ -1,0 +1,43 @@
+
+ RUN  v4.1.12 <repo>
+
+stderr | src/components/MultiHopTrade/hooks/useGetTradeQuotes/useGetTradeRates.test.tsx > useGetTradeRates cached results > restores cached rates after clearing and re-entering the same amount
+`ReactDOMTestUtils.act` is deprecated in favor of `React.act`. Import `act` from `react` instead of `react-dom/test-utils`. See https://react.dev/warnings/react-dom-test-utils for more info.
+
+ ❯ |web| src/components/MultiHopTrade/hooks/useGetTradeQuotes/useGetTradeRates.test.tsx (2 tests | 1 failed) 1141ms
+     × restores cached rates after clearing and re-entering the same amount 1077ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |web| src/components/MultiHopTrade/hooks/useGetTradeQuotes/useGetTradeRates.test.tsx > useGetTradeRates cached results > restores cached rates after clearing and re-entering the same amount
+AssertionError: expected "vi.fn()" to be called with arguments: [ Array(1) ]
+
+Number of calls: 0
+
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div />
+  </body>
+</html>
+ ❯ src/components/MultiHopTrade/hooks/useGetTradeQuotes/useGetTradeRates.test.tsx:99:48
+     97|     rerender()
+     98|
+     99|     await waitFor(() => expect(mocks.dispatch).toHaveBeenCalledWith({ …
+       |                                                ^
+    100|     expect(mocks.fetchRates).toHaveBeenCalledTimes(1)
+    101|     unmount()
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:127:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:121:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  09:51:09
+   Duration  1.62s (transform 42ms, setup 46ms, import 169ms, tests 1.14s, environment 196ms)
+

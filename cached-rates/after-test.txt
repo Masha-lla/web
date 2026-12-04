@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 <repo>
+
+
+ Test Files  2 passed (2)
+      Tests  3 passed (3)
+   Start at  09:59:23
+   Duration  870ms (transform 155ms, setup 96ms, import 675ms, tests 230ms, environment 346ms)
+
