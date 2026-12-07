@@ -1,0 +1,688 @@
+
+ RUN  v4.1.12 <repo>
+
+ ❯ |swap-widget| src/components/SettingsModal.test.tsx (8 tests | 5 failed) 181ms
+     × explains why 0 is rejected and restores the applied setting on blur 101ms
+     × explains why 51 is rejected and restores the applied setting on blur 27ms
+     × explains why . is rejected and restores the applied setting on blur 25ms
+     × lets the custom field become empty while editing 4ms
+     × discards an invalid draft when closed with Escape and reopened 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |swap-widget| src/components/SettingsModal.test.tsx > SettingsModal custom slippage > explains why 0 is rejected and restores the applied setting on blur
+TestingLibraryElementError: Unable to find an accessible element with the role "alert"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Open settings":
+  <button />
+
+  Name "":
+  <button
+    class="ssw-modal-close"
+    type="button"
+  />
+
+  Name "Maximum price difference you're willing to accept":
+  <button
+    class="ssw-info-btn"
+    title="Maximum price difference you're willing to accept"
+    type="button"
+  />
+
+  Name "0.1%":
+  <button
+    class="ssw-slippage-btn "
+    type="button"
+  />
+
+  Name "0.5%":
+  <button
+    class="ssw-slippage-btn "
+    type="button"
+  />
+
+  Name "1.0%":
+  <button
+    class="ssw-slippage-btn "
+    type="button"
+  />
+
+  --------------------------------------------------
+  dialog:
+
+  Name "Settings":
+  <div
+    aria-labelledby="settings-modal-title"
+    aria-modal="true"
+    class="ssw-modal-backdrop"
+    role="dialog"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Settings":
+  <h2
+    class="ssw-modal-title"
+    id="settings-modal-title"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "":
+  <input
+    placeholder="Custom"
+    type="text"
+    value="0"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body
+  style="overflow: hidden;"
+>
+  <div>
+    <button>
+      Open settings
+    </button>
+    <div
+      aria-labelledby="settings-modal-title"
+      aria-modal="true"
+      class="ssw-modal-backdrop"
+      role="dialog"
+    >
+      <div
+        class="ssw-settings-modal"
+      >
+        <div
+          class="ssw-modal-header"
+        >
+          <h2
+            class="ssw-modal-title"
+            id="settings-modal-title"
+          >
+            Settings
+          </h2>
+          <button
+            class="ssw-modal-close"
+            type="button"
+          >
+            <svg
+              fill="none"
+              height="20"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="20"
+            >
+              <path
+                d="M18 6L6 18M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+        <div
+          class="ssw-settings-content"
+        >
+          <div
+            class="ssw-settings-section"
+          >
+            <div
+              class="ssw-settings-label"
+            >
+              <span>
+                Slippage Tolerance
+              </span>
+              <button
+                class="ssw-info-btn"
+                title="Maximum price difference you're willing to accept"
+                type="button"
+              >
+                <svg
+                  fill="none"
+                  height="14"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="14"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                  />
+                  <path
+                    d="M12 16v-4M12 8h.01"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div
+              class="ssw-slippage-options"
+            >
+              <button
+                class="ssw-slippage-btn "
+                type="button"
+              >
+                0.1
+                %
+              </button>
+              <button
+                class="ssw-slippage-btn "
+                type="button"
+              >
+                0.5
+                %
+              </button>
+              <button
+                class="ssw-slippage-btn "
+                type="button"
+              >
+                1.0
+                %
+              </button>
+              <div
+                class="ssw-slippage-custom ssw-selected"
+              >
+                <input
+                  placeholder="Custom"
+                  type="text"
+                  value="0"
+                />
+                <span
+                  class="ssw-slippage-suffix"
+                >
+                  %
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/SettingsModal.test.tsx:48:21
+     46|
+     47|       expect(onSlippageChange).not.toHaveBeenCalled()
+     48|       expect(screen.getByRole('alert').textContent).toContain('The cur…
+       |                     ^
+     49|       expect(input.getAttribute('aria-invalid')).toBe('true')
+     50|       fireEvent.blur(input)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |swap-widget| src/components/SettingsModal.test.tsx > SettingsModal custom slippage > explains why 51 is rejected and restores the applied setting on blur
+TestingLibraryElementError: Unable to find an accessible element with the role "alert"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Open settings":
+  <button />
+
+  Name "":
+  <button
+    class="ssw-modal-close"
+    type="button"
+  />
+
+  Name "Maximum price difference you're willing to accept":
+  <button
+    class="ssw-info-btn"
+    title="Maximum price difference you're willing to accept"
+    type="button"
+  />
+
+  Name "0.1%":
+  <button
+    class="ssw-slippage-btn "
+    type="button"
+  />
+
+  Name "0.5%":
+  <button
+    class="ssw-slippage-btn "
+    type="button"
+  />
+
+  Name "1.0%":
+  <button
+    class="ssw-slippage-btn "
+    type="button"
+  />
+
+  --------------------------------------------------
+  dialog:
+
+  Name "Settings":
+  <div
+    aria-labelledby="settings-modal-title"
+    aria-modal="true"
+    class="ssw-modal-backdrop"
+    role="dialog"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Settings":
+  <h2
+    class="ssw-modal-title"
+    id="settings-modal-title"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "":
+  <input
+    placeholder="Custom"
+    type="text"
+    value="51"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body
+  style="overflow: hidden;"
+>
+  <div>
+    <button>
+      Open settings
+    </button>
+    <div
+      aria-labelledby="settings-modal-title"
+      aria-modal="true"
+      class="ssw-modal-backdrop"
+      role="dialog"
+    >
+      <div
+        class="ssw-settings-modal"
+      >
+        <div
+          class="ssw-modal-header"
+        >
+          <h2
+            class="ssw-modal-title"
+            id="settings-modal-title"
+          >
+            Settings
+          </h2>
+          <button
+            class="ssw-modal-close"
+            type="button"
+          >
+            <svg
+              fill="none"
+              height="20"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="20"
+            >
+              <path
+                d="M18 6L6 18M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+        <div
+          class="ssw-settings-content"
+        >
+          <div
+            class="ssw-settings-section"
+          >
+            <div
+              class="ssw-settings-label"
+            >
+              <span>
+                Slippage Tolerance
+              </span>
+              <button
+                class="ssw-info-btn"
+                title="Maximum price difference you're willing to accept"
+                type="button"
+              >
+                <svg
+                  fill="none"
+                  height="14"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="14"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                  />
+                  <path
+                    d="M12 16v-4M12 8h.01"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div
+              class="ssw-slippage-options"
+            >
+              <button
+                class="ssw-slippage-btn "
+                type="button"
+              >
+                0.1
+                %
+              </button>
+              <button
+                class="ssw-slippage-btn "
+                type="button"
+              >
+                0.5
+                %
+              </button>
+              <button
+                class="ssw-slippage-btn "
+                type="button"
+              >
+                1.0
+                %
+              </button>
+              <div
+                class="ssw-slippage-custom ssw-selected"
+              >
+                <input
+                  placeholder="Custom"
+                  type="text"
+                  value="51"
+                />
+                <span
+                  class="ssw-slippage-suffix"
+                >
+                  %
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/SettingsModal.test.tsx:48:21
+     46|
+     47|       expect(onSlippageChange).not.toHaveBeenCalled()
+     48|       expect(screen.getByRole('alert').textContent).toContain('The cur…
+       |                     ^
+     49|       expect(input.getAttribute('aria-invalid')).toBe('true')
+     50|       fireEvent.blur(input)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |swap-widget| src/components/SettingsModal.test.tsx > SettingsModal custom slippage > explains why . is rejected and restores the applied setting on blur
+TestingLibraryElementError: Unable to find an accessible element with the role "alert"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Open settings":
+  <button />
+
+  Name "":
+  <button
+    class="ssw-modal-close"
+    type="button"
+  />
+
+  Name "Maximum price difference you're willing to accept":
+  <button
+    class="ssw-info-btn"
+    title="Maximum price difference you're willing to accept"
+    type="button"
+  />
+
+  Name "0.1%":
+  <button
+    class="ssw-slippage-btn "
+    type="button"
+  />
+
+  Name "0.5%":
+  <button
+    class="ssw-slippage-btn "
+    type="button"
+  />
+
+  Name "1.0%":
+  <button
+    class="ssw-slippage-btn "
+    type="button"
+  />
+
+  --------------------------------------------------
+  dialog:
+
+  Name "Settings":
+  <div
+    aria-labelledby="settings-modal-title"
+    aria-modal="true"
+    class="ssw-modal-backdrop"
+    role="dialog"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Settings":
+  <h2
+    class="ssw-modal-title"
+    id="settings-modal-title"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "":
+  <input
+    placeholder="Custom"
+    type="text"
+    value="."
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body
+  style="overflow: hidden;"
+>
+  <div>
+    <button>
+      Open settings
+    </button>
+    <div
+      aria-labelledby="settings-modal-title"
+      aria-modal="true"
+      class="ssw-modal-backdrop"
+      role="dialog"
+    >
+      <div
+        class="ssw-settings-modal"
+      >
+        <div
+          class="ssw-modal-header"
+        >
+          <h2
+            class="ssw-modal-title"
+            id="settings-modal-title"
+          >
+            Settings
+          </h2>
+          <button
+            class="ssw-modal-close"
+            type="button"
+          >
+            <svg
+              fill="none"
+              height="20"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="20"
+            >
+              <path
+                d="M18 6L6 18M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+        <div
+          class="ssw-settings-content"
+        >
+          <div
+            class="ssw-settings-section"
+          >
+            <div
+              class="ssw-settings-label"
+            >
+              <span>
+                Slippage Tolerance
+              </span>
+              <button
+                class="ssw-info-btn"
+                title="Maximum price difference you're willing to accept"
+                type="button"
+              >
+                <svg
+                  fill="none"
+                  height="14"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="14"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                  />
+                  <path
+                    d="M12 16v-4M12 8h.01"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div
+              class="ssw-slippage-options"
+            >
+              <button
+                class="ssw-slippage-btn "
+                type="button"
+              >
+                0.1
+                %
+              </button>
+              <button
+                class="ssw-slippage-btn "
+                type="button"
+              >
+                0.5
+                %
+              </button>
+              <button
+                class="ssw-slippage-btn "
+                type="button"
+              >
+                1.0
+                %
+              </button>
+              <div
+                class="ssw-slippage-custom ssw-selected"
+              >
+                <input
+                  placeholder="Custom"
+                  type="text"
+                  value="."
+                />
+                <span
+                  class="ssw-slippage-suffix"
+                >
+                  %
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/SettingsModal.test.tsx:48:21
+     46|
+     47|       expect(onSlippageChange).not.toHaveBeenCalled()
+     48|       expect(screen.getByRole('alert').textContent).toContain('The cur…
+       |                     ^
+     49|       expect(input.getAttribute('aria-invalid')).toBe('true')
+     50|       fireEvent.blur(input)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |swap-widget| src/components/SettingsModal.test.tsx > SettingsModal custom slippage > lets the custom field become empty while editing
+AssertionError: expected '0.5' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ 0.5
+
+ ❯ src/components/SettingsModal.test.tsx:59:47
+     57|     const { input, onSlippageChange } = renderSettings()
+     58|     fireEvent.change(input, { target: { value: '' } })
+     59|     expect((input as HTMLInputElement).value).toBe('')
+       |                                               ^
+     60|     expect(onSlippageChange).not.toHaveBeenCalled()
+     61|     expect(screen.getByRole('alert')).toBeTruthy()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |swap-widget| src/components/SettingsModal.test.tsx > SettingsModal custom slippage > discards an invalid draft when closed with Escape and reopened
+AssertionError: expected '51' to be '0.5' // Object.is equality
+
+Expected: "0.5"
+Received: "51"
+
+ ❯ src/components/SettingsModal.test.tsx:90:79
+     88|     expect(screen.queryByRole('alert')).toBeNull()
+     89|     fireEvent.focus(screen.getByPlaceholderText('Custom'))
+     90|     expect((screen.getByPlaceholderText('Custom') as HTMLInputElement)…
+       |                                                                               ^
+     91|     expect(onSlippageChange).not.toHaveBeenCalled()
+     92|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 3 passed (8)
+   Start at  09:33:06
+   Duration  1.43s (transform 240ms, setup 0ms, import 843ms, tests 181ms, environment 334ms)
+

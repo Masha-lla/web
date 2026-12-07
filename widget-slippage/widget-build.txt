@@ -1,0 +1,17 @@
+.                                        |  WARN  Unsupported engine: wanted: {"node":">=22.23.4 <23"} (current: {"node":"v22.22.3","pnpm":"10.30.3"})
+
+> @shapeshiftoss/swap-widget@0.15.1 build <repo>/packages/swap-widget
+> rm -rf dist && tsc && tsup
+
+CLI Building entry: src/index.ts
+CLI Using tsconfig: tsconfig.json
+CLI tsup v8.5.1
+CLI Using tsup config: <repo>/packages/swap-widget/tsup.config.ts
+CLI Target: es2020
+ESM Build start
+ESM dist/index.js  246.65 KB
+ESM dist/index.css 40.04 KB
+ESM ⚡️ Build success in 31ms
+DTS Build start
+DTS ⚡️ Build success in 2968ms
+DTS dist/index.d.ts 7.03 KB
