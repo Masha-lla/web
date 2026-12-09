@@ -1,0 +1,165 @@
+
+ RUN  v4.1.12 /Users/masha/Developer/shapeshift-nov30
+
+stderr | src/hooks/useActionCenterSubscribers/useSendActionSubscriber.test.tsx > Bitcoin replacement confirmation > completes the original and replaces the pending acceleration when the original confirms
+`ReactDOMTestUtils.act` is deprecated in favor of `React.act`. Import `act` from `react` instead of `react-dom/test-utils`. See https://react.dev/warnings/react-dom-test-utils for more info.
+
+ ❯ |web| src/hooks/useActionCenterSubscribers/useSendActionSubscriber.test.tsx (11 tests | 5 failed) 18ms
+     × completes the original and replaces the pending acceleration when the original confirms 9ms
+     × finds a confirmed original through two acceleration attempts 1ms
+     × settles all attempts when middle confirms 1ms
+     × settles all attempts when latest confirms 1ms
+     × matches transaction hashes independently of action IDs 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |web| src/hooks/useActionCenterSubscribers/useSendActionSubscriber.test.tsx > Bitcoin replacement confirmation > completes the original and replaces the pending acceleration when the original confirms
+AssertionError: expected [] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+- ArrayContaining [
+-   ObjectContaining {
+-     "id": "original",
+-     "status": "Complete",
+-     "transactionMetadata": ObjectContaining {
+-       "message": "modals.send.youHaveSent",
+-       "replacedByTxHash": undefined,
+-     },
+-   },
+-   ObjectContaining {
+-     "id": "replacement",
+-     "status": "Replaced",
+-     "transactionMetadata": ObjectContaining {
+-       "replacedByTxHash": "original",
+-     },
+-   },
+- ]
++ []
+
+ ❯ src/hooks/useActionCenterSubscribers/useSendActionSubscriber.test.tsx:110:23
+    108|     confirm('original')
+    109|     renderHook(() => useSendActionSubscriber())
+    110|     expect(updates()).toEqual(
+       |                       ^
+    111|       expect.arrayContaining([
+    112|         expect.objectContaining({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |web| src/hooks/useActionCenterSubscribers/useSendActionSubscriber.test.tsx > Bitcoin replacement confirmation > finds a confirmed original through two acceleration attempts
+AssertionError: expected [] to deep equally contain ObjectContaining{…}
+
+- Expected:
+ObjectContaining {
+  "id": "original",
+  "status": "Complete",
+}
+
++ Received:
+[]
+
+ ❯ src/hooks/useActionCenterSubscribers/useSendActionSubscriber.test.tsx:152:23
+    150|     confirm('original')
+    151|     renderHook(() => useSendActionSubscriber())
+    152|     expect(updates()).toContainEqual(
+       |                       ^
+    153|       expect.objectContaining({ id: 'original', status: ActionStatus.C…
+    154|     )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |web| src/hooks/useActionCenterSubscribers/useSendActionSubscriber.test.tsx > Bitcoin replacement confirmation > settles all attempts when middle confirms
+AssertionError: expected [] to deep equally contain ObjectContaining{…}
+
+- Expected:
+ObjectContaining {
+  "id": "middle",
+  "status": "Complete",
+}
+
++ Received:
+[]
+
+ ❯ src/hooks/useActionCenterSubscribers/useSendActionSubscriber.test.tsx:173:23
+    171|     confirm(winner)
+    172|     renderHook(() => useSendActionSubscriber())
+    173|     expect(updates()).toContainEqual(
+       |                       ^
+    174|       expect.objectContaining({ id: winner, status: ActionStatus.Compl…
+    175|     )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |web| src/hooks/useActionCenterSubscribers/useSendActionSubscriber.test.tsx > Bitcoin replacement confirmation > settles all attempts when latest confirms
+AssertionError: expected [ Array(1) ] to deep equally contain ObjectContaining{…}
+
+- Expected:
+ObjectContaining {
+  "id": "original",
+  "status": "Replaced",
+  "transactionMetadata": ObjectContaining {
+    "replacedByTxHash": "latest",
+  },
+}
+
++ Received:
+[
+  {
+    "createdAt": 1,
+    "id": "latest",
+    "status": "Complete",
+    "transactionMetadata": {
+      "accountId": "bip122:000000000019d6689c085ae165831e93:zpub-test",
+      "amountCryptoPrecision": "0.001",
+      "assetId": "bip122:000000000019d6689c085ae165831e93/slip44:0",
+      "chainId": "bip122:000000000019d6689c085ae165831e93",
+      "displayType": "Send",
+      "message": "modals.send.youHaveSent",
+      "replacesTxHash": "middle",
+      "txHash": "latest",
+    },
+    "type": "Send",
+    "updatedAt": 1796847490968,
+  },
+]
+
+ ❯ src/hooks/useActionCenterSubscribers/useSendActionSubscriber.test.tsx:177:25
+    175|     )
+    176|     for (const id of ['original', 'middle', 'latest'].filter(id => id …
+    177|       expect(updates()).toContainEqual(
+       |                         ^
+    178|         expect.objectContaining({
+    179|           id,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |web| src/hooks/useActionCenterSubscribers/useSendActionSubscriber.test.tsx > Bitcoin replacement confirmation > matches transaction hashes independently of action IDs
+AssertionError: expected [] to deep equally contain ObjectContaining{…}
+
+- Expected:
+ObjectContaining {
+  "id": "legacy-id",
+  "status": "Complete",
+}
+
++ Received:
+[]
+
+ ❯ src/hooks/useActionCenterSubscribers/useSendActionSubscriber.test.tsx:194:23
+    192|     confirm('original')
+    193|     renderHook(() => useSendActionSubscriber())
+    194|     expect(updates()).toContainEqual(
+       |                       ^
+    195|       expect.objectContaining({ id: 'legacy-id', status: ActionStatus.…
+    196|     )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 6 passed (11)
+   Start at  21:18:07
+   Duration  3.23s (transform 1.23s, setup 45ms, import 2.93s, tests 18ms, environment 156ms)
+

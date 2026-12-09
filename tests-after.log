@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 /Users/masha/Developer/shapeshift-nov30
+
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  21:18:47
+   Duration  3.05s (transform 1.17s, setup 39ms, import 2.78s, tests 14ms, environment 145ms)
+
