@@ -1,0 +1,105 @@
+
+ RUN  v4.1.12 /Users/masha/Developer/shapeshift-nov30
+
+ ❯ |web| src/lib/market-service/market-service.test.ts (14 tests | 3 failed) 11ms
+       × falls back when a provider returns an empty market map 3ms
+       × skips multiple empty providers before using available market data 1ms
+       × errors when every provider returns an empty market map 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |web| src/lib/market-service/market-service.test.ts > market service > findAll > falls back when a provider returns an empty market map
+AssertionError: expected {} to deeply equal { …(4) }
+
+- Expected
++ Received
+
+- {
+-   "bip122:000000000019d6689c085ae165831e93/slip44:0": {
+-     "changePercent24Hr": -2.20386,
+-     "marketCap": "1064743990968",
+-     "price": "56378",
+-     "volume": "40098748439",
+-   },
+-   "eip155:1/erc20:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": {
+-     "changePercent24Hr": 0.17084,
+-     "marketCap": "38938655218",
+-     "price": "0.997237",
+-     "volume": "4417675018",
+-   },
+-   "eip155:1/erc20:0xdac17f958d2ee523a2206206994597c13d831ec7": {
+-     "changePercent24Hr": 0.45793,
+-     "marketCap": "74905987311",
+-     "price": "0.997413",
+-     "volume": "68207104573",
+-   },
+-   "eip155:1/slip44:60": {
+-     "changePercent24Hr": -4.10147,
+-     "marketCap": "531299807020",
+-     "price": "4471.77",
+-     "volume": "23910936038",
+-   },
+- }
++ {}
+
+ ❯ src/lib/market-service/market-service.test.ts:138:43
+    136|       const args = { count: 250 }
+    137|
+    138|       expect(await manager.findAll(args)).toEqual(mockCGFindAllData)
+       |                                           ^
+    139|       expect(mockCoincapFindAll).toHaveBeenCalledWith(args)
+    140|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |web| src/lib/market-service/market-service.test.ts > market service > findAll > skips multiple empty providers before using available market data
+AssertionError: expected {} to deeply equal { price: '0.09614650959149819', …(3) }
+
+- Expected
++ Received
+
+- {
+-   "changePercent24Hr": 0,
+-   "marketCap": "326269.14214534626484102",
+-   "price": "0.09614650959149819",
+-   "volume": "0",
+- }
++ {}
+
+ ❯ src/lib/market-service/market-service.test.ts:148:53
+    146|       const manager = new MarketServiceManager()
+    147|
+    148|       expect(await manager.findAll({ count: 250 })).toEqual(mockTcyMar…
+       |                                                     ^
+    149|       expect(mockThorchainAssetsFindAll).toHaveBeenCalled()
+    150|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |web| src/lib/market-service/market-service.test.ts > market service > findAll > errors when every provider returns an empty market map
+AssertionError: promise resolved "{}" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
+- }
++ {}
+
+ ❯ src/lib/market-service/market-service.test.ts:160:51
+    158|       const manager = new MarketServiceManager()
+    159|
+    160|       await expect(manager.findAll({ count: 250 })).rejects.toThrow(
+       |                                                   ^
+    161|         'Cannot find market service provider for market data.',
+    162|       )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 11 passed (14)
+   Start at  10:13:19
+   Duration  929ms (transform 309ms, setup 41ms, import 618ms, tests 11ms, environment 186ms)
+
