@@ -1,0 +1,45 @@
+
+ RUN  v4.1.12 /Users/masha/Developer/shapeshift-nov30
+
+ ❯ |swap-widget| src/components/TokenSelectModal.test.tsx (9 tests | 5 failed) 65ms
+     × finds a token for " eth " 6ms
+     × finds a token for "\tEthereum\n" 4ms
+     × finds a token for " 0xA0B86991c6218b36c1d19d4a2e9eb0ce3606eb48 " 4ms
+     × finds a chain for " ethereum " 5ms
+     × finds a chain for "\tETHEREUM\n" 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |swap-widget| src/components/TokenSelectModal.test.tsx > token picker search > finds a token for " eth "
+ FAIL  |swap-widget| src/components/TokenSelectModal.test.tsx > token picker search > finds a token for "\tEthereum\n"
+ FAIL  |swap-widget| src/components/TokenSelectModal.test.tsx > token picker search > finds a token for " 0xA0B86991c6218b36c1d19d4a2e9eb0ce3606eb48 "
+AssertionError: expected null not to be null
+ ❯ src/components/TokenSelectModal.test.tsx:48:79
+     46|     fireEvent.change(screen.getByPlaceholderText('Search for a token o…
+     47|     const symbol = query.toLowerCase().includes('0xa0') ? 'USDC' : 'ET…
+     48|     expect(screen.queryByText(symbol, { selector: '.ssw-token-symbol' …
+       |                                                                               ^
+     49|     expect(screen.queryByText('No tokens found')).toBeNull()
+     50|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |swap-widget| src/components/TokenSelectModal.test.tsx > token picker search > finds a chain for " ethereum "
+ FAIL  |swap-widget| src/components/TokenSelectModal.test.tsx > token picker search > finds a chain for "\tETHEREUM\n"
+AssertionError: expected null not to be null
+ ❯ src/components/TokenSelectModal.test.tsx:55:81
+     53|     renderModal()
+     54|     fireEvent.change(screen.getByPlaceholderText('Search chains'), { t…
+     55|     expect(screen.queryByText('Ethereum', { selector: '.ssw-chain-name…
+       |                                                                                 ^
+     56|   })
+     57|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 4 passed (9)
+   Start at  12:52:07
+   Duration  1.01s (transform 294ms, setup 0ms, import 627ms, tests 65ms, environment 238ms)
+
